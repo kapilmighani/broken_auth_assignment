@@ -1,0 +1,91 @@
+==================================================
+THE SILENT SERVER – AUTHENTICATION FLOW OUTPUT
+==================================================
+
+
+==============================
+TASK 1: LOGIN
+==============================
+
+Request:
+POST /auth/login
+
+Response:
+{
+  "message": "OTP sent",
+  "loginSessionId": "s477r"
+}
+
+Server Console Log:
+POST /auth/login
+[OTP] Session s477r OTP: 910860
+POST /auth/login -> 200 (19ms)
+
+
+
+==============================
+TASK 2: VERIFY OTP
+==============================
+
+Request:
+POST /auth/verify-otp
+
+Response:
+{
+  "message": "OTP verified",
+  "sessionId": "s477r"
+}
+
+Server Console Log:
+POST /auth/verify-otp
+POST /auth/verify-otp -> 200 (6ms)
+
+
+
+==============================
+TASK 3: GENERATE JWT TOKEN
+==============================
+
+Request:
+POST /auth/token
+
+Response:
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImthcGlsbWlnaGFuaTkwN0BnbWFpbC5jb20iLCJzZXNzaW9uSWQiOiJzNDc3ciIsImlhdCI6MTc3MDkwMzU4OSwiZXhwIjoxNzcwOTA0NDg5fQ.z19EDP_lSvrH1aS5Mu0C1p8PLOWUXU54K9jsgHH4Ty0",
+  "expires_in": 900
+}
+
+Server Console Log:
+POST /auth/token
+POST /auth/token -> 200 (13ms)
+
+
+
+==============================
+TASK 4: ACCESS PROTECTED ROUTE
+==============================
+
+Request:
+GET /protected
+
+Response:
+{
+  "message": "Access granted",
+  "user": {
+    "email": "kapilmighani907@gmail.com",
+    "sessionId": "s477r",
+    "iat": 1770903589,
+    "exp": 1770904489
+  },
+  "success_flag": "FLAG-a2FwaWxtaWdoYW5pOTA3QGdtYWlsLmNvbV9DT01QTEVURURfQVNTSUdOTUVOVA=="
+}
+
+Server Console Log:
+GET /protected
+GET /protected -> 200 (8ms)
+
+
+
+==================================================
+AUTHENTICATION FLOW COMPLETED SUCCESSFULLY
+==================================================
